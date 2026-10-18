@@ -1,36 +1,56 @@
+// Q76: Check if a matrix is symmetric.
+
+/*
+Sample Test Cases:
+Input 1:
+2 2
+1 2
+2 1
+Output 1:
+True
+
+Input 2:
+2 2
+1 0
+2 1
+Output 2:
+False
+
+*/
+
 #include <stdio.h>
 
 int main() {
-    int n, symmetric = 1;
+    int r, c;
+    printf("Enter the number of rows and columns for the matrix: ");
+    scanf("%d %d", &r, &c);
 
-    printf("Enter size of matrix: ");
-    scanf("%d", &n);
+    int a[r][c];
 
-    int a[n][n];
+    for (int i = 0; i < r; i++)
+        for (int j = 0; j < c; j++)
+            {
+                printf("Enter element a[%d][%d]: ", i, j);
+                scanf("%d", &a[i][j]);
+            }
 
-    for(int i = 0; i < n; i++) {
-        for(int j = 0; j < n; j++) {
-            scanf("%d", &a[i][j]);
-        }
-    }
-
-    for(int i = 0; i < n; i++) {
-        for(int j = 0; j < n; j++) {
-            if(a[i][j] != a[j][i]) {
-                symmetric = 0;
+    int isSymmetric = 1;
+    for (int i = 0; i < r; i++) {
+        for (int j = 0; j < c; j++) {
+            if (a[i][j] != a[j][i]) {
+                isSymmetric = 0;
                 break;
             }
         }
-        if(symmetric == 0) {
+        if (!isSymmetric) {
             break;
         }
     }
 
-    if(symmetric == 1) {
-        printf("Symmetric matrix");
-    }
-    else {
-        printf("Not a symmetric matrix");
+    if (isSymmetric) {
+        printf("True\n");
+    } else {
+        printf("False\n");
     }
 
     return 0;
